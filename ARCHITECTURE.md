@@ -420,7 +420,7 @@ New data must preserve schema identifiers, command argument positions, word-list
 | Unit verification | [`UniversalNameGenerator.API.UnitTests/`](UniversalNameGenerator.API.UnitTests/) |
 | Integration verification | [`UniversalNameGenerator.API.IntegrationTests/`](UniversalNameGenerator.API.IntegrationTests/) |
 | Continuous integration | [`.github/workflows/dotnet.yml`](.github/workflows/dotnet.yml) |
-| Release entry point | [`release.sh`](release.sh) |
+| Release automation | [`.github/workflows/github-release.yml`](.github/workflows/github-release.yml) |
 
 ## 📚 Related Documentation
 

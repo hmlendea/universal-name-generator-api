@@ -28,6 +28,7 @@ The repository uses the following workflows (in `.github/workflows/`):
 | Workflow | File | Triggers | Purpose |
 |----------|------|----------|---------|
 | .NET CI | `dotnet.yml` | Push, PR to master | Restore, build, test. |
+| GitHub Release | `github-release.yml` | Published release | Build and publish self-contained release artefacts. |
 | Security | `security.yml` | Push, PR, weekly schedule | Vulnerability scan, CodeQL analysis. |
 
 ### dotnet.yml
@@ -100,19 +101,15 @@ jobs:
 
 ## Release process
 
-The repository includes a `release.sh` script for automated releases:
+Releases are automated through the `GitHub Release` workflow (`.github/workflows/github-release.yml`), which triggers when a GitHub release is published:
 
-```bash
-./release.sh <version>
-```
+1. Derives the .NET version from `UniversalNameGenerator.API/UniversalNameGenerator.API.csproj`.
+2. Extracts the version from the release tag, stripping a leading `v`.
+3. Normalises the `origin` remote URL so the build script resolves the repository name.
+4. Downloads and executes an external release helper from `https://raw.githubusercontent.com/hmlendea/dotnet-release-scripts/refs/heads/master/dotnet/<version>.sh`, which publishes self-contained artefacts for every supported runtime identifier. Inspect the helper before trusting the build.
+5. Uploads the resulting artefacts to the GitHub release.
 
-The script:
-1. Updates version in project files.
-2. Creates a Git tag.
-3. Builds and publishes.
-4. Creates a GitHub release with artifacts.
-
-See `release.sh` for the exact steps.
+To publish a release, create a Git tag such as `v1.2.3` and publish the matching GitHub release.
 
 ## Deployment
 

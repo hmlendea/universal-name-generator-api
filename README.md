@@ -112,15 +112,16 @@ dotnet test UniversalNameGenerator.API.slnx
 
 ### Release
 
-The repository includes `release.sh`, which delegates to the upstream deployment script used by the project maintainer.
+Releases are automated through the [`GitHub Release`](.github/workflows/github-release.yml) workflow, which runs when a GitHub release is published. The workflow:
 
-```bash
-bash ./release.sh 1.0.0
-```
+1. Derives the .NET version from `UniversalNameGenerator.API/UniversalNameGenerator.API.csproj`.
+2. Extracts the version from the release tag, stripping a leading `v`.
+3. Builds self-contained release artefacts for every supported runtime identifier.
+4. Publishes the resulting artefacts as release assets.
 
-This script downloads and executes an external release helper from `https://raw.githubusercontent.com/hmlendea/deployment-scripts/master/release/dotnet/10.0.sh`.
+The build step fetches an external release helper from `https://raw.githubusercontent.com/hmlendea/dotnet-release-scripts/refs/heads/master/dotnet/<version>.sh` and executes it. Because the helper is retrieved remotely and piped into a shell, inspect it before trusting the build.
 
-**Note:** Piping into `bash` is an intensely controversial topic. Please review any external scripts before running them in your environment!
+To publish a release, create a Git tag such as `v1.2.3` and publish the matching GitHub release.
 
 ### Dependencies
 
@@ -145,6 +146,7 @@ This script downloads and executes an external release helper from `https://raw.
 | Workflow | Purpose | What it does |
 |----------|---------|--------------|
 | [.NET](.github/workflows/dotnet.yml) | Continuous validation | Restores dependencies, builds the solution, and runs the unit and integration tests on Ubuntu with .NET 10.0. |
+| [GitHub Release](https://github.com/hmlendea/universal-name-generator-api/blob/master/.github/workflows/github-release.yml) | Release publishing | Builds self-contained release artefacts for the published tag and uploads them to the GitHub release. |
 | [Security](.github/workflows/security.yml) | Security scanning | Checks for vulnerable NuGet packages and runs CodeQL static analysis on C# code. Runs on push, PR, and weekly schedule. |
 
 ## 🗂️ Project Structure
