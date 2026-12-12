@@ -15,8 +15,7 @@ universal-name-generator-api/
 ├── SECURITY.md                                  # Vulnerability disclosure policy
 ├── PRIVACY.md                                   # Personal data handling
 ├── LICENSE                                      # GPL-3.0
-├── README.md                                    # Project overview
-└── release.sh                                   # Release automation script
+└── README.md                                    # Project overview
 ```
 
 ## UniversalNameGenerator.API
